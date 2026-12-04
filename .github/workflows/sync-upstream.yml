@@ -1,0 +1,51 @@
+name: Sync upstream master
+
+on:
+  schedule:
+    # 每 6 小时一次；取 UTC 17 分避开整点高峰（UTC+8 对应 02:17 / 08:17 / 14:17 / 20:17）
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # 定时与手动触发共用同一队列，不取消正在进行的同步
+  group: sync-upstream-master
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Fast-forward master to upstream
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Fast-forward master from upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          before="$(git rev-parse HEAD)"
+          echo "master before: ${before}"
+          git remote add upstream https://github.com/siyuan-note/siyuan.git
+          # 只同步上游 master，不拉取上游 tags
+          git fetch --no-tags upstream master
+          upstream="$(git rev-parse FETCH_HEAD)"
+          echo "upstream     : ${upstream}"
+          if [ "${before}" = "${upstream}" ]; then
+            echo "already up to date"
+            exit 0
+          fi
+          # 只接受 fast-forward：本地 master 必须完全落后于上游，分叉时直接失败
+          if ! git merge-base --is-ancestor "${before}" "${upstream}"; then
+            echo "::error::master has commits that upstream does not have; refusing to merge or force push"
+            exit 1
+          fi
+          git merge --ff-only "${upstream}"
+          after="$(git rev-parse HEAD)"
+          echo "master after : ${after}"
+          git push origin master
