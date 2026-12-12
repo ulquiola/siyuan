@@ -586,6 +586,31 @@ type ILanguages = {[key: string]: string} & {
     _trayMenu?: {[key: string]: string};
     _attrView?: {[key: string]: string};
     _kernel?: {[key: number]: string};
+    // 自用 fork 新增的内嵌 Tailscale 设置文案
+    tailscale?: string;
+    tailscaleTip?: string;
+    tailscaleHostname?: string;
+    tailscaleAuthKey?: string;
+    tailscaleAuthKeySaved?: string;
+    tailscaleClearAuthKey?: string;
+    tailscaleListen?: string;
+    tailscaleDisabled?: string;
+    tailscaleStarting?: string;
+    tailscaleNeedsLogin?: string;
+    tailscaleWaitingAuth?: string;
+    tailscaleOpenLogin?: string;
+    tailscaleRunning?: string;
+    tailscaleError?: string;
+    tailscaleConfigError?: string;
+    tailscaleStartError?: string;
+    tailscaleSyncNetwork?: string;
+    tailscaleSyncNetworkDirect?: string;
+    tailscaleSyncNetworkProxy?: string;
+    tailscaleSyncNetworkTip?: string;
+    tailscaleNeedsMachineAuth?: string;
+    tailscaleKeyExpired?: string;
+    tailscaleKeyExpiring?: string;
+    tailscaleSyncBlocked?: string;
 };
 
 interface ISiyuan {

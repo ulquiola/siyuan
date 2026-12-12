@@ -112,6 +112,10 @@ func TestAPIContractSyncProviderWebDAVAndLocalProbe(t *testing.T) {
 
 func TestAPIContractListSyncProviderWebDAVDirs(t *testing.T) {
 	syncTestConfiguration(t)
+	// 契约用例不应读取开发者真实的用户配置目录（Tailscale 同步网络模式会影响拨号）
+	oldHomeDir := util.HomeDir
+	util.HomeDir = t.TempDir()
+	t.Cleanup(func() { util.HomeDir = oldHomeDir })
 	previousLangs := util.Langs
 	util.Langs = map[string]map[int]string{"en": {142: "Input cannot be empty", 426: "Authentication failed"}}
 	t.Cleanup(func() { util.Langs = previousLangs })

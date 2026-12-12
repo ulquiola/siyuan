@@ -20,8 +20,11 @@ import (
 
 var syncCheckoutRetryAt atomic.Int64
 
-// 未响应窗口稍后重试，独立于编辑和远端通知触发的同步调度。
+// 未响应窗口稍后重试；内嵌 Tailscale 未登录/待批准同样不属于云端连续失败。
 func recordAutoSyncFailure(err error) {
+	if syncBlocked() {
+		return
+	}
 	if errors.Is(err, errSyncCheckoutTimeout) {
 		syncCheckoutRetryAt.Store(time.Now().Add(fixSyncInterval).UnixMilli())
 		return

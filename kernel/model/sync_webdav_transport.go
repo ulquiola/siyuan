@@ -11,7 +11,7 @@ import (
 	"strings"
 
 	dejavuutil "github.com/siyuan-note/dejavu/util"
-	"github.com/siyuan-note/httpclient"
+	"github.com/siyuan-note/siyuan/kernel/tailscale"
 )
 
 var errSyncWebDAVResponseTooLarge = errors.New("WebDAV response exceeds size limit")
@@ -25,7 +25,7 @@ type syncWebDAVTransport struct {
 
 func newSyncWebDAVTransport(skipTLSVerify bool) *syncWebDAVTransport {
 	return &syncWebDAVTransport{
-		base:             httpclient.NewTransport(skipTLSVerify),
+		base:             tailscale.NewSyncTransport(skipTLSVerify),
 		maxResponseBytes: dejavuutil.MaxCloudMetadataCompressedBytes,
 	}
 }
