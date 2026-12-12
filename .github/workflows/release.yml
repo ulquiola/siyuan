@@ -1,5 +1,7 @@
 name: Release
 
+# 由 v* 标签推送或 workflow_dispatch（version 输入）触发；默认分支 dev 上的本文件决定发布流程。
+
 on:
   push:
     tags:
